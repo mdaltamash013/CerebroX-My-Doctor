@@ -1,0 +1,6 @@
+{
+  "name": "My Doctor",
+  "description": "Voice-first, offline-first healthcare guidance and navigation companion for Indian families with Liquid Glass UI, bilingual EN/HI/Hinglish triage, emergency SOS, and local SQLite records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

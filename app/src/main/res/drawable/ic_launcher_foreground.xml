@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Translucent glass shield circle inside 66dp safe zone -->
+    <path
+        android:fillColor="#34FFFFFF"
+        android:pathData="M54,24A30,30 0 1,1 53.99,24Z" />
+    <!-- Bold white medical cross -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48,34H60C61.66,34 63,35.34 63,37V45H71C72.66,45 74,46.34 74,48V60C74,61.66 72.66,63 71,63H63V71C63,72.66 61.66,74 60,74H48C46.34,74 45,72.66 45,71V63H37C35.34,63 34,61.66 34,60V48C34,46.34 35.34,45 37,45H45V37C45,35.34 46.34,34 48,34Z" />
+    <!-- Voice waveform / pulse bar inside cross -->
+    <path
+        android:fillColor="#FF5B5BF0"
+        android:pathData="M42,54H47L50,47L54,60L58,50L61,54H66V57H59.5L58,54.5L54,65L50,52L48.5,57H42V54Z" />
+</vector>

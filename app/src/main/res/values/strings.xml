@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">My Doctor</string>
+    <string name="app_tagline">Voice-First Healthcare Companion</string>
+    <string name="clinical_disclaimer">Informational guidance only — not a medical diagnosis. In emergencies, call 108 or 112 immediately.</string>
+</resources>

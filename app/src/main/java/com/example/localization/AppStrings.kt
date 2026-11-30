@@ -1,0 +1,133 @@
+package com.example.localization
+
+/**
+ * Bilingual English / Hindi Devanagari UI strings for instant runtime language switching.
+ */
+data class AppStrings(
+    val isHindi: Boolean,
+    val appName: String,
+    val tagline: String,
+    val disclaimer: String,
+    // 5 Bottom Tabs
+    val tabVoice: String,
+    val tabNearby: String,
+    val tabWellness: String,
+    val tabRecords: String,
+    val tabSos: String,
+    // Welcome
+    val welcomeHeading: String,
+    val welcomeSubheading: String,
+    val continueGoogle: String,
+    val localSetupTitle: String,
+    val skipForNow: String,
+    val createLocalProfile: String,
+    // Voice Home
+    val tapToSpeak: String,
+    val listeningNow: String,
+    val processingNow: String,
+    val speakingNow: String,
+    val heyDoctorLabel: String,
+    val typeFallbackHint: String,
+    val clearChat: String,
+    val confirmClearTitle: String,
+    val offlineBannerTitle: String,
+    val offlineBannerBody: String,
+    // Quick Nav & Secondary
+    val symptomAssessment: String,
+    val teleDoctors: String,
+    val medicineGuide: String,
+    val clinicalSummary: String,
+    val settings: String,
+    val safetyTestRunner: String,
+    // SOS
+    val emergencyHeading: String,
+    val call108: String,
+    val call112: String,
+    val shareLocationTitle: String,
+    val useLiveGps: String,
+    val manualLandmarkHint: String
+)
+
+object AppLocalization {
+    val english = AppStrings(
+        isHindi = false,
+        appName = "My Doctor",
+        tagline = "Voice-First Family Health Companion",
+        disclaimer = "Informational health guidance only — not a medical diagnosis. In emergencies call 108 or 112.",
+        tabVoice = "Voice",
+        tabNearby = "Nearby",
+        tabWellness = "Wellness",
+        tabRecords = "Records",
+        tabSos = "SOS",
+        welcomeHeading = "Speak freely about your family's health",
+        welcomeSubheading = "Works offline for emergency triage, records, and medicine safety in English, Hindi & Hinglish.",
+        continueGoogle = "Continue with Google",
+        localSetupTitle = "Quick Offline Profile (Mobile / Email)",
+        skipForNow = "Skip for Now (Guest Mode)",
+        createLocalProfile = "Save Local Profile",
+        tapToSpeak = "Tap mic & speak in English, Hindi or Hinglish",
+        listeningNow = "Listening...",
+        processingNow = "Checking safety & guidance...",
+        speakingNow = "Speaking reply...",
+        heyDoctorLabel = "\"Hey Doctor\" (Foreground Only)",
+        typeFallbackHint = "Or type symptoms here (e.g. fever, bukhar, chest pain)...",
+        clearChat = "Clear",
+        confirmClearTitle = "Clear this conversation?",
+        offlineBannerTitle = "Offline / Offline-First Safety Active",
+        offlineBannerBody = "Emergency red-flag triage, records, medicines, and SOS dialing work 100% offline.",
+        symptomAssessment = "Symptom Check",
+        teleDoctors = "Tele-Doctors",
+        medicineGuide = "Medicines",
+        clinicalSummary = "Summary",
+        settings = "Settings",
+        safetyTestRunner = "Safety Tests",
+        emergencyHeading = "Emergency SOS",
+        call108 = "Call 108 Ambulance",
+        call112 = "Call 112 Emergency",
+        shareLocationTitle = "Honest Location Sharing",
+        useLiveGps = "Get Live GPS",
+        manualLandmarkHint = "Enter village, area, or landmark (no fake GPS)"
+    )
+
+    val hindi = AppStrings(
+        isHindi = true,
+        appName = "माय डॉक्टर",
+        tagline = "परिवार के लिए वॉइस-फर्स्ट स्वास्थ्य साथी",
+        disclaimer = "यह केवल स्वास्थ्य जानकारी है — डॉक्टर की जांच का विकल्प नहीं। आपात स्थिति में 108 या 112 पर कॉल करें।",
+        tabVoice = "आवाज़",
+        tabNearby = "नज़दीकी",
+        tabWellness = "मन स्वास्थ्य",
+        tabRecords = "रिकॉर्ड",
+        tabSos = "SOS",
+        welcomeHeading = "अपने परिवार के स्वास्थ्य के बारे में बोलकर पूछें",
+        welcomeSubheading = "आपातकालीन जांच, रिकॉर्ड और दवा सुरक्षा हिंदी, अंग्रेजी और हिंग्लिश में ऑफ़लाइन भी काम करते हैं।",
+        continueGoogle = "Google से जारी रखें",
+        localSetupTitle = "ऑफ़लाइन प्रोफ़ाइल (मोबाइल / ईमेल)",
+        skipForNow = "अभी छोड़ें (गेस्ट मोड)",
+        createLocalProfile = "लोकल प्रोफ़ाइल सेव करें",
+        tapToSpeak = "माइक दबाएं और हिंदी या अंग्रेजी में बोलें",
+        listeningNow = "सुन रहे हैं...",
+        processingNow = "सुरक्षा और सलाह जांच रहे हैं...",
+        speakingNow = "उत्तर पढ़ रहे हैं...",
+        heyDoctorLabel = "\"Hey Doctor\" (केवल ऐप खुला रहने पर)",
+        typeFallbackHint = "या यहाँ लक्षण लिखें (जैसे बुखार, सीने में दर्द)...",
+        clearChat = "साफ़ करें",
+        confirmClearTitle = "क्या पूरी बातचीत हटाएं?",
+        offlineBannerTitle = "ऑफ़लाइन सुरक्षा मोड सक्रिय",
+        offlineBannerBody = "रेड-फ़्लैग जांच, रिकॉर्ड, दवा गाइड और 108/112 SOS बिना इंटरनेट भी चलते हैं।",
+        symptomAssessment = "लक्षण जांच",
+        teleDoctors = "टेली-डॉक्टर",
+        medicineGuide = "दवा गाइड",
+        clinicalSummary = "रिपोर्ट सारांश",
+        settings = "सेटिंग्स",
+        safetyTestRunner = "सेफ़्टी टेस्ट",
+        emergencyHeading = "आपातकालीन SOS",
+        call108 = "108 एम्बुलेंस कॉल करें",
+        call112 = "112 इमरजेंसी कॉल करें",
+        shareLocationTitle = "लोकेशन साझा करें",
+        useLiveGps = "लाइव GPS लें",
+        manualLandmarkHint = "गाँव, मोहल्ला या नज़दीकी पहचान लिखें"
+    )
+
+    fun forCode(code: String): AppStrings = if (code == "hi") hindi else english
+}
