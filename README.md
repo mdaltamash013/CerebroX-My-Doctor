@@ -1,41 +1,58 @@
-# My Doctor — CerebroX
+# My Doctor — Team CerebroX
 
-My Doctor is a voice-first health companion prototype from Team CerebroX. The primary product is a native Android application built with Kotlin and Jetpack Compose, designed for Hindi and English voice interaction.
+My Doctor is a voice-first health companion prototype. The **native Android app is the source of truth** and is built with Kotlin and Jetpack Compose. Its Android source, location service, voice engine, and app screens live under `app/`.
 
-## Run the Docker browser companion
+## Docker browser companion
 
-Requirements: Docker Desktop/Engine with Docker Compose.
+Docker runs the standalone browser companion in `public/index.html`. It is designed to reflect the Android app's voice-first entry and main sections while keeping the native Android code unchanged.
+
+### Run locally
+
+Requirements: Docker Desktop / Docker Engine with Docker Compose.
 
 ```bash
 docker compose up --build -d
 ```
 
-Open **http://localhost:3000**. The page provides the voice-first home screen plus Voice, Nearby, Wellness, Records, and SOS navigation. Stop the container with:
+Open **http://localhost:3000**. To stop it:
 
 ```bash
 docker compose down
 ```
 
-The browser companion starts without a `.env` file or API secrets. It supports browser speech recognition where available, typed demo prompts, and navigation. Live AI responses, live doctor/places search, persistent health records, and actual emergency dispatch are **not connected** in this browser companion. Do not use it for diagnosis or emergency triage.
+After pulling new changes, rebuild the browser container so it uses the current `public/index.html`:
 
-**Important distinction:** Docker serves the browser companion from `public/index.html`; it does not execute the native Android/Jetpack Compose runtime. The native app source remains under `app/` and must be built/run using Android Studio on an Android device or emulator. The browser screen mirrors the native app's voice-first entry and main navigation, but is not a pixel-perfect native screen.
+```bash
+docker compose down
+docker compose up --build -d
+```
+
+### Browser companion capabilities
+
+- Voice-first screen with Hindi/English browser speech recognition where the browser supports it.
+- Typed demo prompts with clearly labelled local demo responses (no live AI service connected).
+- Voice, Facilities, Wellness, Records, and SOS sections.
+- **Opt-in browser geolocation:** the user must press a location button and approve the browser permission. If allowed, the page shows coordinates locally and provides Google Maps search links for nearby hospitals/doctors.
+- SOS section with a `tel:112` action for India and a separate opt-in location request.
+- Starts without `.env` or API secrets; Nginx serves the static page on port 3000.
+
+Location is not requested automatically and coordinates are not sent to a backend by this static demo. Browser geolocation normally requires HTTPS or localhost. Location availability depends on device settings, browser permission, and GPS/network signal. The browser demo does not verify provider credentials, real-time availability, or operating hours.
+
+### Important: browser is not Android
+
+A Docker container serving HTML **cannot execute a native Kotlin/Jetpack Compose Android app inside a browser**. The browser companion is a separate presentation layer. It does not replace the installed Android app, and it cannot automatically inherit Android runtime permissions, the native voice engine, local database, or other Android-only behaviour.
+
+The native Android app's source code remains separate and is not modified by changes to the Docker browser companion. Run the native app from Android Studio on an Android device/emulator to use Android-specific functionality.
 
 ## Run the native Android app
 
-Prerequisites: Android Studio and a compatible Android SDK/JDK.
+1. Clone or download this repository and open the project root in Android Studio.
+2. Allow Gradle sync to finish.
+3. Run on a compatible Android emulator or physical Android device.
+4. Grant location and microphone permissions when the app requests them, if you want to use those features.
 
-1. Clone or download this repository and open it in Android Studio.
-2. Allow Gradle sync to complete.
-3. Run the app on an Android emulator or a physical Android device.
-4. Optional AI or places integrations may need their own keys; the main screen should remain available without those secrets.
-
-Keep real API keys private; never commit them. `.env.example` lists placeholder optional variable names only, and `.env` is ignored by Git.
-
-## Optional integrations
-
-- `GEMINI_API_KEY` — optional AI integration.
-- `GOOGLE_PLACES_API_KEY` — optional nearby-care / places integration.
+Some optional AI / places integrations may need service credentials. Do not commit real keys; use local configuration and keep secrets private. `.env.example` contains placeholders only.
 
 ## Safety
 
-My Doctor is a prototype and does not replace professional medical advice, diagnosis, or treatment. For a life-threatening emergency in India, call **112**.
+My Doctor is a prototype, not a replacement for professional medical advice, diagnosis, or treatment. The browser companion does not provide live AI diagnosis or dispatch emergency services. For a life-threatening emergency in India, call **112**.
