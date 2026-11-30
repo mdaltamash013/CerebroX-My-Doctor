@@ -1,12 +1,41 @@
-## Run Locally
+# My Doctor — CerebroX
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+My Doctor is a voice-first health companion prototype from Team CerebroX. The primary product is a native Android application built with Kotlin and Jetpack Compose. It is designed for Hindi and English voice interaction.
 
+## Run the browser prototype with Docker
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+The repository includes a small browser demo so reviewers can open a working screen using Docker Compose without API keys.
+
+**Requirements:** Docker Engine/Desktop with the Compose plugin.
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000**. Stop it with `Ctrl+C` (or run `docker compose down` in another terminal).
+
+The browser demo works without a `.env` file or secrets. It provides a key-free interface, demo feature buttons, and browser speech recognition where supported. Live AI answers and live location search are not connected in this browser demo.
+
+**Important:** The Docker-served browser demo is a lightweight companion demonstration, not the native Android runtime. The Android application source remains under `app/` and must be built/run as an Android app.
+
+## Run the native Android app
+
+**Prerequisites:** Android Studio and a compatible Android SDK/JDK.
+
+1. Clone or download this repository and open it in Android Studio.
+2. Allow Gradle sync to complete.
+3. The app's main screen should open without requiring API secrets; optional AI or places integrations may need keys.
+4. Run the app on an Android emulator or a physical Android device.
+
+If an optional service requires a key, configure it privately in your local development environment. Do not commit real keys. `.env.example` contains placeholder variable names only; `.env` is ignored by Git.
+
+## Optional integrations
+
+- `GEMINI_API_KEY` — optional AI integration.
+- `GOOGLE_PLACES_API_KEY` — optional nearby-care / places integration.
+
+The main screen must remain available if these values are absent. Never put real API keys in the repository.
+
+## Safety
+
+My Doctor is a prototype and does not replace professional medical advice, diagnosis, or treatment. For a life-threatening emergency in India, call **112**.
