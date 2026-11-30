@@ -1,0 +1,38 @@
+name: Docker browser companion smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build browser companion image
+        run: docker build -t my-doctor-browser-smoke .
+
+      - name: Start container and verify main screen
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --rm --name my-doctor-browser-smoke -p 8080:80 my-doctor-browser-smoke
+          trap 'docker stop my-doctor-browser-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:8080/ -o /tmp/my-doctor.html; then
+              break
+            fi
+            sleep 1
+          done
+          grep -q 'My Doctor' /tmp/my-doctor.html
+          grep -q 'Find nearby care' /tmp/my-doctor.html
+          grep -q 'Get my location' /tmp/my-doctor.html
+          echo "Docker browser companion served the expected My Doctor screen."
